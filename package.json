@@ -1,0 +1,17 @@
+{
+  "name": "@instago/http",
+  "version": "1.0.1",
+  "description": "Module http",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "http"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}

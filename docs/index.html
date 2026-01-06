@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>http Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>http</h1>
+      <p class="muted">Published module documentation.</p>
+      
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>@instago/http</h1>
+<p>HTTP convenience wrappers over the runtime’s <code>sys.http.fetch</code> with retry/backoff.</p>
+<ul>
+<li>Version: 1.0.0</li>
+<li>Entry: index.js</li>
+<li>Exports: <code>{ json, text, form }</code></li>
+<li>Dependencies: native <code>sys.http.fetch</code>; uses <code>env.http.maxRetries</code>/<code>env.http.baseDelay</code> for retry tuning</li>
+</ul>
+<h2>API</h2>
+<ul>
+<li><code>json({ url, method=&#x27;GET&#x27;, headers?, bodyObj?, debug? })</code> → <code>{ json, raw, status }</code></li>
+<li><code>text({ url, method=&#x27;GET&#x27;, headers?, body?, debug? })</code> → <code>{ text, status }</code></li>
+<li><code>form({ url, method=&#x27;POST&#x27;, headers?, fields?, debug? })</code> → <code>{ json, raw, status }</code> with URL-encoded body</li>
+</ul>
+<h2>Retry behavior</h2>
+<ul>
+<li>Retries on HTTP 429 and 5xx up to <code>env.http.maxRetries</code> times with exponential backoff starting at <code>env.http.baseDelay</code> ms.</li>
+</ul>
+<h2>Example</h2>
+<pre class="code"><code>
+const http = require(&#x27;http@1.0.0&#x27;);
+
+const res = await http.json({
+  url: &#x27;https://api.example.com/data&#x27;,
+  method: &#x27;POST&#x27;,
+  bodyObj: { a: 1 }
+});
+</code></pre>
+<h2>Notes</h2>
+<ul>
+<li>Normalizes headers from string/array/object; sets sensible defaults for content-type per helper.</li>
+</ul>
+<p>--- For more details, visit https://instago.ai.</p>
+      </div>
+      <div class="section">
+  <h2>Changelog</h2>
+  <h2>v1.0.0 - Reliable HTTP utilities with retries and timeouts</h2>
+<p>Initial release of the http module with resilient request helpers and smart defaults for HTTP calls. Keywords: HTTP, retry, timeout, backoff, JSON, form, stream.</p>
+<h3>Added</h3>
+<ul>
+<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
+<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
+<li>Timeout handling and header normalization with sensible content-type defaults.</li>
+</ul>
+<h2>v1.0.0 - Reliable HTTP utilities with retries and timeouts</h2>
+<p>Initial release of the http module with resilient request helpers and smart defaults. Keywords: HTTP, retry, timeout, backoff, JSON, form, stream.</p>
+<h3>Added</h3>
+<ul>
+<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
+<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
+<li>Timeout handling and header normalization with sensible content-type defaults.</li>
+</ul>
+<h2>v1.0.0 - Reliable HTTP helpers for retries and timeouts</h2>
+<p>Initial release of the http module with resilient request helpers, JSON/text/form/stream support, and smart defaults. Includes keywords like retry, timeout, backoff, and header normalization for consistent HTTP calls.</p>
+<h3>Added</h3>
+<ul>
+<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
+<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
+<li>Timeout handling and header normalization with sensible content-type defaults.</li>
+</ul>
+<h2>v1.0.0 - HTTP helpers with retry and timeouts</h2>
+<p>Initial release of the http module with JSON, text, form, and stream helpers for sys.http.fetch. Includes configurable retry/backoff, timeouts, and header normalization for reliable requests.</p>
+<h3>Added</h3>
+<ul>
+<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
+<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
+<li>Timeout handling and header normalization with sensible content-type defaults.</li>
+</ul>
+</div>
+      <p>
+        Generated by <a href="https://instago.ai" target="_blank" rel="noopener noreferrer">Instago Inc.</a>.
+      </p>
+    </main>
+  </body>
+</html>
