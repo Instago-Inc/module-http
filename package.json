@@ -1,6 +1,6 @@
 {
   "name": "@instago/http",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Module http",
   "main": "index.js",
   "type": "commonjs",

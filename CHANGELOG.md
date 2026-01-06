@@ -1,3 +1,10 @@
+## v1.0.4 - Documentation polish for HTTP helpers
+Overview writing now makes helper behavior, retry patterns, and practical usage even clearer. Keywords: documentation, HTTP, usage, helpers.
+
+### Changed
+- Refined the README intro to focus on predictable responses, retries, and API call scenarios.
+- Matched `docs/index.html` messaging so the published reference mirrors the README guidance.
+
 ## v1.0.3 - Documentation clarifications and examples
 Documentation refresh tightens usage guidance and expands reference notes and examples. Keywords: documentation, usage, examples, API reference.
 

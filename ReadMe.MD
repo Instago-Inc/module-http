@@ -1,10 +1,8 @@
 # module/http - V8 module
 
-This module keeps workflows light by handling the repetitive parts of calling web services. It focuses on clear results and predictable behavior so your steps stay readable.
+This module keeps workflows readable by wrapping common HTTP patterns in a few small helpers. It is designed to return predictable shapes so steps can make simple decisions without extra boilerplate.
 
-If you need to integrate with third-party APIs without a lot of boilerplate, this module provides a small set of helpers that are easy to reason about. Learn more at https://instago.ai.
-
-For a non-technical overview, see `Doc.MD`.
+Use it whenever you need to call an external API and want retries, timeouts, and parsing handled consistently. Learn more at https://instago.ai.
 
 ## Technical reference
 
