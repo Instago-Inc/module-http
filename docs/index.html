@@ -20,6 +20,10 @@
         margin: 0 0 12px;
         font-size: 28px;
       }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
       p {
         margin: 0 0 16px;
         color: #cbd5f5;
@@ -54,73 +58,112 @@
   </head>
   <body>
     <main>
-      <h1>http</h1>
-      <p class="muted">Published module documentation.</p>
-      
+      <h1>http - V8 module</h1>
+      <p class="intro">This module helps your workflow talk to websites and online services. It makes simple web requests and returns results you can use right away.</p>
+      <div class="section">
+  <h2>Overview</h2>
+  <h1>http module</h1>
+<p>This module helps your workflow talk to websites and online services. It makes simple web requests and returns results you can use right away.</p>
+<p>Use it when you need to fetch data, send updates, or submit a form to another service. It keeps your steps short and easy to read.</p>
+<h2>Quick start</h2>
+<ol>
+<li>Add the module to your step with <code>require(&#x27;http@latest&#x27;)</code>.</li>
+<li>Call a helper like <code>json</code>, <code>text</code>, or <code>form</code> with a URL.</li>
+<li>Check <code>ok</code> and use the returned data.</li>
+</ol>
+<h2>What it needs</h2>
+<ul>
+<li>A <code>url</code> for the service you want to call.</li>
+<li>The request type you want (for example, GET or POST).</li>
+<li>Any headers the service expects.</li>
+<li>If the service needs a key or token, include it in headers (for example, <code>Authorization</code>).</li>
+<li>Optional settings in <code>env.json</code> to control retries and timeouts.</li>
+</ul>
+<h2>Examples</h2>
+<pre class="code"><code>
+const http = require(&#x27;http@latest&#x27;);
+
+const res = await http.json({
+  url: &#x27;https://api.example.com/status&#x27;
+});
+
+if (res.ok) {
+  console.log(&#x27;status&#x27;, res.json);
+}
+</code></pre>
+<pre class="code"><code>
+const http = require(&#x27;http@latest&#x27;);
+
+const res = await http.text({
+  url: &#x27;https://example.com/health&#x27;
+});
+
+if (!res.ok) console.error(&#x27;request failed&#x27;, res.status);
+</code></pre>
+<pre class="code"><code>
+const http = require(&#x27;http@latest&#x27;);
+
+const res = await http.form({
+  url: &#x27;https://api.example.com/search&#x27;,
+  fields: { q: &#x27;hello&#x27; }
+});
+
+if (res.ok) console.log(res.json);
+</code></pre>
+<p>For deeper technical details, see <code>modules_cache/@instago/http/latest/ReadMe.MD</code>.</p>
+</div>
       <div class="section">
         <h2>Technical reference</h2>
-        <h1>@instago/http</h1>
-<p>HTTP convenience wrappers over the runtime’s <code>sys.http.fetch</code> with retry/backoff.</p>
+        <h1>http - V8 module</h1>
+<p>This module keeps your workflows light by handling the repetitive parts of calling web services. It focuses on clear results and predictable behavior so your steps stay readable.</p>
+<p>If you need to integrate with third-party APIs without a lot of boilerplate, this module gives you a small set of helpers that are easy to reason about. Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<h3>Exports</h3>
 <ul>
-<li>Version: 1.0.0</li>
-<li>Entry: index.js</li>
-<li>Exports: <code>{ json, text, form }</code></li>
-<li>Dependencies: native <code>sys.http.fetch</code>; uses <code>env.http.maxRetries</code>/<code>env.http.baseDelay</code> for retry tuning</li>
+<li><code>json({ url, method=&#x27;GET&#x27;, headers?, bodyObj?, debug?, timeoutMs?, retry? })</code> -&gt; <code>{ json, raw, status, ok }</code></li>
+<li><code>text({ url, method=&#x27;GET&#x27;, headers?, body?, debug?, timeoutMs?, retry? })</code> -&gt; <code>{ text, status, ok }</code></li>
+<li><code>form({ url, method=&#x27;POST&#x27;, headers?, fields?, debug?, timeoutMs?, retry? })</code> -&gt; <code>{ json, raw, status, ok }</code></li>
+<li><code>stream({ url, method=&#x27;GET&#x27;, headers?, body?, bodyBase64?, debug?, retry? }, onChunk?)</code></li>
+<li><code>defaultTimeoutMs</code>, <code>defaultRetry</code></li>
 </ul>
-<h2>API</h2>
+<h3>Usage</h3>
 <ul>
-<li><code>json({ url, method=&#x27;GET&#x27;, headers?, bodyObj?, debug? })</code> → <code>{ json, raw, status }</code></li>
-<li><code>text({ url, method=&#x27;GET&#x27;, headers?, body?, debug? })</code> → <code>{ text, status }</code></li>
-<li><code>form({ url, method=&#x27;POST&#x27;, headers?, fields?, debug? })</code> → <code>{ json, raw, status }</code> with URL-encoded body</li>
+<li><code>headers</code> accepts an object, an array of <code>Header: value</code> strings, or a single <code>Header: value</code> string.</li>
+<li><code>json</code> and <code>form</code> set a default <code>Content-Type</code> if none is provided.</li>
+<li><code>stream</code> takes an optional <code>onChunk</code> callback and defaults <code>retry</code> to <code>false</code>.</li>
+<li><code>ok</code> is <code>true</code> when no status is present or when the status is <code>&lt; 400</code>.</li>
 </ul>
-<h2>Retry behavior</h2>
+<h3>Configuration</h3>
+<p>Set these <code>env</code> keys to control retries and timeouts:</p>
 <ul>
-<li>Retries on HTTP 429 and 5xx up to <code>env.http.maxRetries</code> times with exponential backoff starting at <code>env.http.baseDelay</code> ms.</li>
+<li><code>http.maxRetries</code> (default <code>0</code>)</li>
+<li><code>http.baseDelay</code> (default <code>250</code>)</li>
+<li><code>http.maxDelay</code> (default <code>5000</code>)</li>
+<li><code>http.timeout</code> (default <code>0</code>, disabled)</li>
 </ul>
-<h2>Example</h2>
+<h3>Examples</h3>
 <pre class="code"><code>
-const http = require(&#x27;http@1.0.0&#x27;);
+const http = require(&#x27;http@latest&#x27;);
 
 const res = await http.json({
   url: &#x27;https://api.example.com/data&#x27;,
   method: &#x27;POST&#x27;,
   bodyObj: { a: 1 }
 });
+
+if (!res.ok) console.error(&#x27;request failed&#x27;, res.status);
 </code></pre>
-<h2>Notes</h2>
-<ul>
-<li>Normalizes headers from string/array/object; sets sensible defaults for content-type per helper.</li>
-</ul>
-<p>--- For more details, visit https://instago.ai.</p>
       </div>
       <div class="section">
   <h2>Changelog</h2>
-  <h2>v1.0.0 - Reliable HTTP utilities with retries and timeouts</h2>
-<p>Initial release of the http module with resilient request helpers and smart defaults for HTTP calls. Keywords: HTTP, retry, timeout, backoff, JSON, form, stream.</p>
-<h3>Added</h3>
+  <h2>v1.0.1 - Patch release for metadata update</h2>
+<p>Minor maintenance release focused on packaging metadata with no functional changes. Keywords: patch, metadata, release.</p>
+<h3>Changed</h3>
 <ul>
-<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
-<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
-<li>Timeout handling and header normalization with sensible content-type defaults.</li>
+<li>Updated package version metadata for the v1.0.1 release.</li>
 </ul>
 <h2>v1.0.0 - Reliable HTTP utilities with retries and timeouts</h2>
-<p>Initial release of the http module with resilient request helpers and smart defaults. Keywords: HTTP, retry, timeout, backoff, JSON, form, stream.</p>
-<h3>Added</h3>
-<ul>
-<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
-<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
-<li>Timeout handling and header normalization with sensible content-type defaults.</li>
-</ul>
-<h2>v1.0.0 - Reliable HTTP helpers for retries and timeouts</h2>
-<p>Initial release of the http module with resilient request helpers, JSON/text/form/stream support, and smart defaults. Includes keywords like retry, timeout, backoff, and header normalization for consistent HTTP calls.</p>
-<h3>Added</h3>
-<ul>
-<li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>
-<li>Retry with exponential backoff for 429/5xx and optional debug logging.</li>
-<li>Timeout handling and header normalization with sensible content-type defaults.</li>
-</ul>
-<h2>v1.0.0 - HTTP helpers with retry and timeouts</h2>
-<p>Initial release of the http module with JSON, text, form, and stream helpers for sys.http.fetch. Includes configurable retry/backoff, timeouts, and header normalization for reliable requests.</p>
+<p>Initial release of the http module with resilient request helpers and smart defaults for HTTP calls. Keywords: HTTP, retry, timeout, backoff, JSON, form, stream.</p>
 <h3>Added</h3>
 <ul>
 <li>JSON, text, form, and stream convenience wrappers over sys.http.fetch.</li>

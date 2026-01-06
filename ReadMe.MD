@@ -1,33 +1,40 @@
-# @instago/http
+# http - V8 module
 
-HTTP convenience wrappers over the runtime’s `sys.http.fetch` with retry/backoff.
+This module keeps your workflows light by handling the repetitive parts of calling web services. It focuses on clear results and predictable behavior so your steps stay readable.
 
-- Version: 1.0.0
-- Entry: index.js
-- Exports: `{ json, text, form }`
-- Dependencies: native `sys.http.fetch`; uses `env.http.maxRetries`/`env.http.baseDelay` for retry tuning
+If you need to integrate with third-party APIs without a lot of boilerplate, this module gives you a small set of helpers that are easy to reason about. Learn more at https://instago.ai.
 
-## API
-- `json({ url, method='GET', headers?, bodyObj?, debug? })` → `{ json, raw, status }`
-- `text({ url, method='GET', headers?, body?, debug? })` → `{ text, status }`
-- `form({ url, method='POST', headers?, fields?, debug? })` → `{ json, raw, status }` with URL-encoded body
+## Technical reference
 
-## Retry behavior
-- Retries on HTTP 429 and 5xx up to `env.http.maxRetries` times with exponential backoff starting at `env.http.baseDelay` ms.
+### Exports
+- `json({ url, method='GET', headers?, bodyObj?, debug?, timeoutMs?, retry? })` -> `{ json, raw, status, ok }`
+- `text({ url, method='GET', headers?, body?, debug?, timeoutMs?, retry? })` -> `{ text, status, ok }`
+- `form({ url, method='POST', headers?, fields?, debug?, timeoutMs?, retry? })` -> `{ json, raw, status, ok }`
+- `stream({ url, method='GET', headers?, body?, bodyBase64?, debug?, retry? }, onChunk?)`
+- `defaultTimeoutMs`, `defaultRetry`
 
-## Example
+### Usage
+- `headers` accepts an object, an array of `Header: value` strings, or a single `Header: value` string.
+- `json` and `form` set a default `Content-Type` if none is provided.
+- `stream` takes an optional `onChunk` callback and defaults `retry` to `false`.
+- `ok` is `true` when no status is present or when the status is `< 400`.
+
+### Configuration
+Set these `env` keys to control retries and timeouts:
+- `http.maxRetries` (default `0`)
+- `http.baseDelay` (default `250`)
+- `http.maxDelay` (default `5000`)
+- `http.timeout` (default `0`, disabled)
+
+### Examples
 ```js
-const http = require('http@1.0.0');
+const http = require('http@latest');
 
 const res = await http.json({
   url: 'https://api.example.com/data',
   method: 'POST',
   bodyObj: { a: 1 }
 });
+
+if (!res.ok) console.error('request failed', res.status);
 ```
-
-## Notes
-- Normalizes headers from string/array/object; sets sensible defaults for content-type per helper.
-
----
-For more details, visit https://instago.ai.
