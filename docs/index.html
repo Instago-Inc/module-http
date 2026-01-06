@@ -58,65 +58,15 @@
   </head>
   <body>
     <main>
-      <h1>http - V8 module</h1>
-      <p class="intro">This module helps your workflow talk to websites and online services. It makes simple web requests and returns results you can use right away.</p>
-      <div class="section">
-  <h2>Overview</h2>
-  <h1>http module</h1>
-<p>This module helps your workflow talk to websites and online services. It makes simple web requests and returns results you can use right away.</p>
-<p>Use it when you need to fetch data, send updates, or submit a form to another service. It keeps your steps short and easy to read.</p>
-<h2>Quick start</h2>
-<ol>
-<li>Add the module to your step with <code>require(&#x27;http@latest&#x27;)</code>.</li>
-<li>Call a helper like <code>json</code>, <code>text</code>, or <code>form</code> with a URL.</li>
-<li>Check <code>ok</code> and use the returned data.</li>
-</ol>
-<h2>What it needs</h2>
-<ul>
-<li>A <code>url</code> for the service you want to call.</li>
-<li>The request type you want (for example, GET or POST).</li>
-<li>Any headers the service expects.</li>
-<li>If the service needs a key or token, include it in headers (for example, <code>Authorization</code>).</li>
-<li>Optional settings in <code>env.json</code> to control retries and timeouts.</li>
-</ul>
-<h2>Examples</h2>
-<pre class="code"><code>
-const http = require(&#x27;http@latest&#x27;);
-
-const res = await http.json({
-  url: &#x27;https://api.example.com/status&#x27;
-});
-
-if (res.ok) {
-  console.log(&#x27;status&#x27;, res.json);
-}
-</code></pre>
-<pre class="code"><code>
-const http = require(&#x27;http@latest&#x27;);
-
-const res = await http.text({
-  url: &#x27;https://example.com/health&#x27;
-});
-
-if (!res.ok) console.error(&#x27;request failed&#x27;, res.status);
-</code></pre>
-<pre class="code"><code>
-const http = require(&#x27;http@latest&#x27;);
-
-const res = await http.form({
-  url: &#x27;https://api.example.com/search&#x27;,
-  fields: { q: &#x27;hello&#x27; }
-});
-
-if (res.ok) console.log(res.json);
-</code></pre>
-<p>For deeper technical details, see <code>modules_cache/@instago/http/latest/ReadMe.MD</code>.</p>
-</div>
+      <h1>module/http - V8 module</h1>
+      <p class="intro">This module keeps workflows light by handling the repetitive parts of calling web services. It focuses on clear results and predictable behavior so your steps stay readable.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
       <div class="section">
         <h2>Technical reference</h2>
-        <h1>http - V8 module</h1>
-<p>This module keeps your workflows light by handling the repetitive parts of calling web services. It focuses on clear results and predictable behavior so your steps stay readable.</p>
-<p>If you need to integrate with third-party APIs without a lot of boilerplate, this module gives you a small set of helpers that are easy to reason about. Learn more at https://instago.ai.</p>
+        <h1>module/http - V8 module</h1>
+<p>This module keeps workflows light by handling the repetitive parts of calling web services. It focuses on clear results and predictable behavior so your steps stay readable.</p>
+<p>If you need to integrate with third-party APIs without a lot of boilerplate, this module provides a small set of helpers that are easy to reason about. Learn more at https://instago.ai.</p>
+<p>For a non-technical overview, see <code>Doc.MD</code>.</p>
 <h2>Technical reference</h2>
 <h3>Exports</h3>
 <ul>
@@ -130,15 +80,19 @@ if (res.ok) console.log(res.json);
 <ul>
 <li><code>headers</code> accepts an object, an array of <code>Header: value</code> strings, or a single <code>Header: value</code> string.</li>
 <li><code>json</code> and <code>form</code> set a default <code>Content-Type</code> if none is provided.</li>
+<li><code>form</code> accepts either a pre-encoded string or an object of fields.</li>
 <li><code>stream</code> takes an optional <code>onChunk</code> callback and defaults <code>retry</code> to <code>false</code>.</li>
 <li><code>ok</code> is <code>true</code> when no status is present or when the status is <code>&lt; 400</code>.</li>
+<li>Retries apply only to idempotent methods (<code>GET</code>, <code>HEAD</code>, <code>OPTIONS</code>, <code>DELETE</code>) and only for 429/5xx or transport errors.</li>
+<li><code>timeoutMs</code> uses an abort signal when supported, and defaults to the <code>http.timeout</code> env value when set.</li>
+<li><code>defaultTimeoutMs</code> reflects <code>http.timeout</code> at load time (undefined when disabled); <code>defaultRetry</code> is <code>true</code>.</li>
 </ul>
 <h3>Configuration</h3>
 <p>Set these <code>env</code> keys to control retries and timeouts:</p>
 <ul>
-<li><code>http.maxRetries</code> (default <code>0</code>)</li>
 <li><code>http.baseDelay</code> (default <code>250</code>)</li>
 <li><code>http.maxDelay</code> (default <code>5000</code>)</li>
+<li><code>http.maxRetries</code> (default <code>0</code>)</li>
 <li><code>http.timeout</code> (default <code>0</code>, disabled)</li>
 </ul>
 <h3>Examples</h3>
@@ -153,10 +107,26 @@ const res = await http.json({
 
 if (!res.ok) console.error(&#x27;request failed&#x27;, res.status);
 </code></pre>
+<pre class="code"><code>
+const http = require(&#x27;http@latest&#x27;);
+
+const res = await http.text({
+  url: &#x27;https://example.com/health&#x27;
+});
+
+console.log(&#x27;status&#x27;, res.status);
+</code></pre>
       </div>
       <div class="section">
   <h2>Changelog</h2>
-  <h2>v1.0.1 - Patch release for metadata update</h2>
+  <h2>v1.0.2 - Documentation refresh for HTTP helpers</h2>
+<p>Documentation updates refine the module overview and API reference with clearer usage guidance and examples. Keywords: documentation, API reference, examples, usage.</p>
+<h3>Changed</h3>
+<ul>
+<li>Expanded README technical reference, configuration notes, and usage examples.</li>
+<li>Refreshed docs HTML with an overview section, quick start steps, and sample calls.</li>
+</ul>
+<h2>v1.0.1 - Patch release for metadata update</h2>
 <p>Minor maintenance release focused on packaging metadata with no functional changes. Keywords: patch, metadata, release.</p>
 <h3>Changed</h3>
 <ul>
@@ -171,9 +141,6 @@ if (!res.ok) console.error(&#x27;request failed&#x27;, res.status);
 <li>Timeout handling and header normalization with sensible content-type defaults.</li>
 </ul>
 </div>
-      <p>
-        Generated by <a href="https://instago.ai" target="_blank" rel="noopener noreferrer">Instago Inc.</a>.
-      </p>
     </main>
   </body>
 </html>

@@ -1,3 +1,10 @@
+## v1.0.3 - Documentation clarifications and examples
+Documentation refresh tightens usage guidance and expands reference notes and examples. Keywords: documentation, usage, examples, API reference.
+
+### Changed
+- Clarified quick start and requirements in the overview documentation.
+- Expanded technical reference notes and added an extra usage example.
+
 ## v1.0.2 - Documentation refresh for HTTP helpers
 Documentation updates refine the module overview and API reference with clearer usage guidance and examples. Keywords: documentation, API reference, examples, usage.
 
