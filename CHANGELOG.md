@@ -1,3 +1,13 @@
+## v1.1.0 - Smarter defaults for HTTP helpers
+Helpers now fall back to a 15-second timeout unless overridden and honor the new `http.debug` toggle so request tracing is easier. Keywords: http, timeout, debug, defaults.
+
+### Added
+- `http.debug` enables consistent debug logging across `json`, `text`, `form`, and `stream` helpers when set to `true`, `'1'`, or `'true'`.
+- Every helper now respects a 15-second fallback timeout when `timeoutMs` is omitted or non-positive.
+
+### Changed
+- Switched the logger import to `log@latest` and forward the computed debug flag to `sys.http` calls for better observability.
+
 ## v1.0.4 - Documentation polish for HTTP helpers
 Overview writing now makes helper behavior, retry patterns, and practical usage even clearer. Keywords: documentation, HTTP, usage, helpers.
 

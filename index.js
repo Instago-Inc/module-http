@@ -1,5 +1,5 @@
 (function(){
-  const log = require('log@1.0.0').create('http');
+  const log = require('log@latest').create('http');
   function pickHttp(){
     return sys.http;
   }
@@ -57,15 +57,27 @@
     return { signal: ctrl.signal, clear: () => clearTimeout(timer) };
   }
 
+  const defaultTimeoutMs = Number(sys.env.get('http.timeout', 0) || 0) || 15000;
+  function resolveTimeout(timeoutMs){
+    if (typeof timeoutMs === 'number' && timeoutMs > 0) return timeoutMs;
+    const envTimeout = Number(sys.env.get('http.timeout', 0) || 0);
+    return envTimeout > 0 ? envTimeout : defaultTimeoutMs;
+  }
+  function isDebugEnabled(debug){
+    if (debug === true) return true;
+    const v = sys.env.get('http.debug', false);
+    return v === true || v === '1' || v === 'true';
+  }
   async function json({ url, method='GET', headers, bodyObj, debug, timeoutMs, retry=true }){
     const http = pickHttp();
     const hdr = normalizeHeaders(headers);
     hdr['Content-Type'] = hdr['Content-Type'] || 'application/json';
     const body = bodyObj != null ? JSON.stringify(bodyObj) : undefined;
-    if (debug) log.debug('http.json', method, url);
-    const { signal, clear } = withTimeout(timeoutMs || Number(sys.env.get('http.timeout', 0) || 0));
+    const debugEnabled = isDebugEnabled(debug);
+    if (debugEnabled) log.debug('http.json', method, url);
+    const { signal, clear } = withTimeout(resolveTimeout(timeoutMs));
     try {
-      const res = await withRetry(() => http.fetch({ url, method, headers: hdr, body, signal }), { debug, method, retry });
+      const res = await withRetry(() => http.fetch({ url, method, headers: hdr, body, signal, debug: debugEnabled }), { debug: debugEnabled, method, retry });
       const raw = (res && (res.text || res.body || res.data)) || '';
       let j; try { j = JSON.parse(raw); } catch { j = undefined; }
       const status = (res && (res.status || res.code || res.statusCode));
@@ -75,9 +87,10 @@
   async function text({ url, method='GET', headers, body, debug, timeoutMs, retry=true }){
     const http = pickHttp();
     const hdr = normalizeHeaders(headers);
-    const { signal, clear } = withTimeout(timeoutMs || Number(sys.env.get('http.timeout', 0) || 0));
+    const debugEnabled = isDebugEnabled(debug);
+    const { signal, clear } = withTimeout(resolveTimeout(timeoutMs));
     try {
-      const res = await withRetry(() => http.fetch({ url, method, headers: hdr, body, signal }), { debug, method, retry });
+      const res = await withRetry(() => http.fetch({ url, method, headers: hdr, body, signal, debug: debugEnabled }), { debug: debugEnabled, method, retry });
       const status = (res && (res.status || res.code || res.statusCode));
       return { text: (res && (res.text || res.body || res.data)) || '', status, ok: !status || status < 400 };
     } finally { clear(); }
@@ -85,12 +98,13 @@
   async function stream({ url, method='GET', headers, body, bodyBase64, debug, retry=false }, onChunk){
     const http = pickHttp();
     const hdr = normalizeHeaders(headers);
-    if (debug) log.debug('http.stream', method, url);
-    const payload = { url, method, headers: hdr };
+    const debugEnabled = isDebugEnabled(debug);
+    if (debugEnabled) log.debug('http.stream', method, url);
+    const payload = { url, method, headers: hdr, debug: debugEnabled };
     if (bodyBase64) payload.bodyBase64 = bodyBase64;
     else if (body != null) payload.body = String(body);
     // stream requests should not retry by default (server side effects / ordering)
-    return withRetry(() => http.stream(payload, typeof onChunk === 'function' ? onChunk : undefined), { debug, method, retry });
+    return withRetry(() => http.stream(payload, typeof onChunk === 'function' ? onChunk : undefined), { debug: debugEnabled, method, retry });
   }
   function toForm(fields){
     const esc = encodeURIComponent;
@@ -102,17 +116,17 @@
     const hdr = normalizeHeaders(headers);
     hdr['Content-Type'] = hdr['Content-Type'] || 'application/x-www-form-urlencoded';
     const body = typeof fields === 'string' ? fields : toForm(fields || {});
-    if (debug) log.debug('http.form', method, url);
-    const { signal, clear } = withTimeout(timeoutMs || Number(sys.env.get('http.timeout', 0) || 0));
+    const debugEnabled = isDebugEnabled(debug);
+    if (debugEnabled) log.debug('http.form', method, url);
+    const { signal, clear } = withTimeout(resolveTimeout(timeoutMs));
     try {
-      const res = await withRetry(() => http.fetch({ url, method, headers: hdr, body, signal }), { debug, method, retry });
+      const res = await withRetry(() => http.fetch({ url, method, headers: hdr, body, signal, debug: debugEnabled }), { debug: debugEnabled, method, retry });
       const raw = (res && (res.text || res.body || res.data)) || '';
       let j; try { j = JSON.parse(raw); } catch { j = undefined; }
       const status = (res && (res.status || res.code || res.statusCode));
       return { json: j, raw, status, ok: !status || status < 400 };
     } finally { clear(); }
   }
-  const defaultTimeoutMs = Number(sys.env.get('http.timeout', 0) || 0) || undefined;
   const defaultRetry = true;
   module.exports = { json, text, form, stream, defaultTimeoutMs, defaultRetry };
 })();

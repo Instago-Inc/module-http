@@ -59,13 +59,13 @@
   <body>
     <main>
       <h1>module/http - V8 module</h1>
-      <p class="intro">This module keeps workflows readable by wrapping common HTTP patterns in a few small helpers. It is designed to return predictable shapes so steps can make simple decisions without extra boilerplate.</p>
+      <p class="intro">This module keeps workflows readable by wrapping common HTTP patterns in a few small helpers. It returns predictable shapes so steps can make simple decisions without extra boilerplate.</p>
       <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
       <div class="section">
         <h2>Technical reference</h2>
         <h1>module/http - V8 module</h1>
-<p>This module keeps workflows readable by wrapping common HTTP patterns in a few small helpers. It is designed to return predictable shapes so steps can make simple decisions without extra boilerplate.</p>
-<p>Use it whenever you need to call an external API and want retries, timeouts, and parsing handled consistently. Learn more at https://instago.ai.</p>
+<p>This module keeps workflows readable by wrapping common HTTP patterns in a few small helpers. It returns predictable shapes so steps can make simple decisions without extra boilerplate.</p>
+<p>Use it when you need to call an external API and want retries, timeouts, and parsing handled consistently. Learn more at https://instago.ai.</p>
 <h2>Technical reference</h2>
 <h3>Exports</h3>
 <ul>
@@ -83,8 +83,8 @@
 <li><code>stream</code> takes an optional <code>onChunk</code> callback and defaults <code>retry</code> to <code>false</code>.</li>
 <li><code>ok</code> is <code>true</code> when no status is present or when the status is <code>&lt; 400</code>.</li>
 <li>Retries apply only to idempotent methods (<code>GET</code>, <code>HEAD</code>, <code>OPTIONS</code>, <code>DELETE</code>) and only for 429/5xx or transport errors.</li>
-<li><code>timeoutMs</code> uses an abort signal when supported, and defaults to the <code>http.timeout</code> env value when set.</li>
-<li><code>defaultTimeoutMs</code> reflects <code>http.timeout</code> at load time (undefined when disabled); <code>defaultRetry</code> is <code>true</code>.</li>
+<li><code>timeoutMs</code> uses an abort signal when supported, and falls back to the default timeout when omitted.</li>
+<li><code>defaultTimeoutMs</code> is the module default in milliseconds (15000 unless overridden by <code>http.timeout</code>); <code>defaultRetry</code> is <code>true</code>.</li>
 </ul>
 <h3>Configuration</h3>
 <p>Set these <code>env</code> keys to control retries and timeouts:</p>
@@ -92,7 +92,8 @@
 <li><code>http.baseDelay</code> (default <code>250</code>)</li>
 <li><code>http.maxDelay</code> (default <code>5000</code>)</li>
 <li><code>http.maxRetries</code> (default <code>0</code>)</li>
-<li><code>http.timeout</code> (default <code>0</code>, disabled)</li>
+<li><code>http.timeout</code> (default <code>15000</code>, override when set to a positive number)</li>
+<li><code>http.debug</code> (default <code>false</code>, enables debug logging when <code>true</code>/<code>1</code>)</li>
 </ul>
 <h3>Examples</h3>
 <pre class="code"><code>
@@ -118,7 +119,14 @@ console.log(&#x27;status&#x27;, res.status);
       </div>
       <div class="section">
   <h2>Changelog</h2>
-  <h2>v1.0.3 - Documentation clarifications and examples</h2>
+  <h2>v1.0.4 - Documentation polish for HTTP helpers</h2>
+<p>Overview writing now makes helper behavior, retry patterns, and practical usage even clearer. Keywords: documentation, HTTP, usage, helpers.</p>
+<h3>Changed</h3>
+<ul>
+<li>Refined the README intro to focus on predictable responses, retries, and API call scenarios.</li>
+<li>Matched <code>docs/index.html</code> messaging so the published reference mirrors the README guidance.</li>
+</ul>
+<h2>v1.0.3 - Documentation clarifications and examples</h2>
 <p>Documentation refresh tightens usage guidance and expands reference notes and examples. Keywords: documentation, usage, examples, API reference.</p>
 <h3>Changed</h3>
 <ul>
